@@ -1,10 +1,10 @@
 const dotenv = require("dotenv");
 const path = require("path");
 
-dotenv.config({ path: path.resolve(__dirname, ".env") });
+dotenv.config({ path: path.resolve(__dirname, "../.env") });
 
 const CLIENT_ID = process.env.SPOTIFY_CLIENT_ID;
-const REDIRECT_URI = "https://7bb681eea42e.ngrok-free.app/callback"; // Must match your ngrok URL
+const REDIRECT_URI = process.env.REDIRECT_URL;
 
 // Required scopes for playlist operations
 const scope = [

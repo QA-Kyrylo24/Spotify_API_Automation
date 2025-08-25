@@ -5,7 +5,7 @@ dotenv.config({ path: ".env" });
 
 const getRefreshToken = async () => {
   const refreshToken = JSON.parse(
-    fs.readFileSync("helper/tokens.json", { encoding: "utf8" })
+    fs.readFileSync("tokens.json", { encoding: "utf8" })
   ).refresh_token;
   const client_id = process.env.SPOTIFY_CLIENT_ID;
   const client_secret = process.env.SPOTIFY_CLIENT_SECRET;
