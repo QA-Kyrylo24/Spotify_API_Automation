@@ -33,4 +33,31 @@ export class Playlists {
 
     return response;
   }
+
+
+    async addItemsToPlaylist(
+ playlistId: string,
+    uris: string[],
+    position?: number
+  ) {
+    return await this.request.post(
+      `https://api.spotify.com/v1/playlists/${playlistId}/tracks`,
+      {
+        data: {
+          uris,
+          ...(position !== undefined ? { position } : {}),
+        },
+      }
+    );
+  }
+
+
+    async getPlaylistItems(id: string) {
+    const response = await this.request.get(
+      `https://api.spotify.com/v1/playlists/${id}/tracks`,
+      {}
+    );
+
+    return response;
+  }
 }

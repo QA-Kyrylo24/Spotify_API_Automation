@@ -5,6 +5,9 @@ import { APIClient } from "../apps/APIClient";
 type Fixtures = {
   tokens: SpotifyTokenResponse;
   client: APIClient;
+  createPlaylistAndGetID: {
+    playListId: string, 
+    client: APIClient};
 };
 
 interface SpotifyTokenResponse {
@@ -16,7 +19,7 @@ interface SpotifyTokenResponse {
 }
 
 export const test = base.extend<Fixtures>({
-  tokens: async ({}, use) => {
+  tokens: async ({ }, use) => {
     const tokens: SpotifyTokenResponse = JSON.parse(
       fs.readFileSync("tokens.json", {
         encoding: "utf8",
@@ -38,4 +41,20 @@ export const test = base.extend<Fixtures>({
     const client = new APIClient(request);
     await use(client);
   },
+
+  createPlaylistAndGetID: async ({ client }, use) => {
+    const userIdResponse = await client.users.getCurrentUsersProfile();
+    const userId = (await userIdResponse.json()).id;
+
+    const response = await client.playlist.createPlaylist(userId, {
+      name: "any name",
+      description: "some descrip",
+      public: false,
+    });
+
+    const body = await response.json()
+    const playListId = body.id;
+    await use({playListId, client});
+  },
+
 });
