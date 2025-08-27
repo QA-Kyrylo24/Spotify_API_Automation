@@ -28,6 +28,10 @@ const getRefreshToken = async () => {
   });
   const response = await body.json();
 
+    if (!response.refresh_token) {
+    response.refresh_token = refreshToken;
+  }
+
   fs.writeFileSync("tokens.json", JSON.stringify(response));
 
   console.log(response);
