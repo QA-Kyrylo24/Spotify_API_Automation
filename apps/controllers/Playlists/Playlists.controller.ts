@@ -35,8 +35,8 @@ export class Playlists {
   }
 
 
-    async addItemsToPlaylist(
- playlistId: string,
+  async addItemsToPlaylist(
+    playlistId: string,
     uris: string[],
     position?: number
   ) {
@@ -52,7 +52,7 @@ export class Playlists {
   }
 
 
-    async getPlaylistItems(id: string) {
+  async getPlaylistItems(id: string) {
     const response = await this.request.get(
       `https://api.spotify.com/v1/playlists/${id}/tracks`,
       {}
